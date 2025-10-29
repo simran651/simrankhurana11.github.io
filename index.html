@@ -1,95 +1,206 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simran Khurana - Portfolio</title>
-
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f0f0f0;
-            color: #333;
-        }
-        header {
-            background: #222;
-            color: #fff;
-            text-align: center;
-            padding: 50px 20px;
-        }
-        header h1 {
-            font-size: 40px;
-        }
-        header p {
-            font-size: 18px;
-        }
-        section {
-            width: 80%;
-            margin: auto;
-            margin-top: 40px;
-        }
-        .skills, .contact {
-            background: white;
-            padding: 25px;
-            border-radius: 8px;
-            margin-bottom: 25px;
-            box-shadow: 0px 0px 10px #ccc;
-        }
-        .skills h2, .contact h2 {
-            margin-top: 0;
-        }
-        ul {
-            line-height: 2;
-        }
-        .contact button {
-            padding: 10px 20px;
-            background: #222;
-            border: none;
-            color: white;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-        .contact button:hover {
-            background: #444;
-        }
-        footer {
-            text-align: center;
-            margin-top: 40px;
-            padding: 15px;
-            background: #ddd;
-        }
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simran Khurana — Business Analytics</title>
+  <meta name="description" content="Portfolio of Simran Khurana — Business Analytics student skilled in Excel, Python, SQL, and Power BI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0d10; --panel:#14181f; --text:#e7edf3; --muted:#a8b3c1; --brand:#5dd3ff; --brand-2:#8b5cf6;
+      --card:#11151b; --chip:#1b2028; --shadow:0 8px 30px rgba(0,0,0,.35);
+    }
+    :root.light{
+      --bg:#f6f8fb; --panel:#ffffff; --text:#0f172a; --muted:#46566e; --brand:#2563eb; --brand-2:#7c3aed;
+      --card:#ffffff; --chip:#f1f5f9; --shadow:0 8px 30px rgba(2,6,23,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;scroll-behavior:smooth}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    /* ---- NAV ---- */
+    .nav{position:sticky;top:0;z-index:50;background:linear-gradient(to bottom, rgba(0,0,0,.35), transparent);}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+    .brand{font-weight:800;letter-spacing:.3px}
+    .pill{display:inline-flex;gap:18px;align-items:center;background:var(--panel);padding:10px 14px;border-radius:999px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.06)}
+    .pill a{opacity:.85}
+    .pill a:hover{opacity:1}
+    .toggle{border:0;background:var(--chip);color:var(--text);padding:10px 14px;border-radius:999px;cursor:pointer}
+    /* ---- HERO ---- */
+    .hero{padding:64px 0 24px}
+    .hero .card{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;background:var(--panel);border:1px solid rgba(255,255,255,.06);border-radius:28px;padding:32px;box-shadow:var(--shadow)}
+    .title{font-size:46px;line-height:1.05;margin:0 0 8px}
+    .subtitle{color:var(--muted);font-size:18px;margin:0 0 20px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(135deg,var(--brand),var(--brand-2));color:white;font-weight:600;box-shadow:var(--shadow)}
+    .btn.secondary{background:transparent;color:var(--text)}
+    .stat{display:flex;gap:14px;margin-top:16px;color:var(--muted)}
+    .photo{aspect-ratio:1/1;border-radius:22px;background:linear-gradient(135deg,rgba(93,211,255,.2),rgba(139,92,246,.2));display:flex;align-items:center;justify-content:center;border:1px dashed rgba(255,255,255,.12)}
+    .photo span{opacity:.8}
+    /* ---- SECTIONS ---- */
+    section{padding:28px 0}
+    h2{font-size:28px;margin:0 0 14px}
+    .panel{background:var(--panel);border:1px solid rgba(255,255,255,.06);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+    /* ---- CHIPS ---- */
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .chip{background:var(--chip);border:1px solid rgba(255,255,255,.08);padding:8px 12px;border-radius:999px;font-size:14px}
+    /* ---- GRID ---- */
+    .grid{display:grid;gap:16px}
+    @media(min-width:800px){.grid.cols-3{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:900px){.hero .card{grid-template-columns:1fr}}
+    /* ---- CARD ---- */
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:18px;padding:18px}
+    .card h3{margin:8px 0 6px;font-size:18px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .tag{font-size:12px;background:var(--chip);padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.08)}
+    .card .link{display:inline-block;margin-top:12px;font-weight:600}
+    /* ---- TIMELINE ---- */
+    .timeline{display:grid;gap:12px;margin-top:6px}
+    .tl{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start}
+    .tl small{color:var(--muted)}
+    /* ---- FOOTER ---- */
+    footer{padding:26px 0;color:var(--muted);text-align:center}
+  </style>
 </head>
-
 <body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">Simran Khurana</div>
+      <div class="pill">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+        <button id="themeToggle" class="toggle" title="Toggle theme">☀️ / 🌙</button>
+      </div>
+    </div>
+  </nav>
 
-    <header>
-        <h1>Simran Khurana</h1>
-        <p>Business Analytics Student | Learner | Analyst</p>
-    </header>
+  <!-- HERO -->
+  <header class="container hero">
+    <div class="card">
+      <div>
+        <h1 class="title">Business Analytics Student</h1>
+        <p class="subtitle">Turning data into clear decisions. Focused on <b>Excel</b>, <b>Python</b>, <b>SQL</b>, and <b>Power BI</b> — with a knack for clean dashboards and crisp storytelling.</p>
+        <div class="cta">
+          <a class="btn" href="#projects">View Projects</a>
+          <!-- Replace resume.pdf with your uploaded file name -->
+          <a class="btn secondary" href="resume.pdf" target="_blank" rel="noopener">Download Resume</a>
+        </div>
+        <div class="stat">
+          <span>📍 India</span> •
+          <a href="mailto:your-email@gmail.com">your-email@gmail.com</a> •
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a> •
+          <a href="https://github.com/simran651" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="photo"><span>Upload a headshot later 🙂</span></div>
+    </div>
+  </header>
 
-    <section class="skills">
-        <h2>Skills</h2>
-        <ul>
-            <li>MS Excel</li>
-            <li>Python</li>
-            <li>SQL</li>
-            <li>Power BI</li>
-        </ul>
-    </section>
+  <!-- PROJECTS -->
+  <section id="projects" class="container">
+    <h2>Projects</h2>
+    <p class="subtitle">A few recent dashboards and analyses. Links can go to GitHub repos, PDFs, or Power BI Service.</p>
+    <div class="grid cols-3">
+      <article class="card">
+        <h3>Retail Sales Dashboard (Power BI)</h3>
+        <p>Segment-wise revenue, seasonality, and cohort retention with DAX measures.</p>
+        <div class="tags">
+          <span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Data Modeling</span>
+        </div>
+        <a class="link" href="#" target="_blank" rel="noopener">View live / repo →</a>
+      </article>
 
-    <section class="contact">
-        <h2>Contact Me</h2>
-        <p>Email: <b>your-email@gmail.com</b></p>
-        <button onclick="window.location.href='mailto:your-email@gmail.com'">
-            Send Email
-        </button>
-    </section>
+      <article class="card">
+        <h3>Customer Churn Prediction</h3>
+        <p>End-to-end pipeline in Python: EDA, feature engineering, XGBoost, SHAP explanations.</p>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">ML</span>
+        </div>
+        <a class="link" href="#" target="_blank" rel="noopener">Notebook / repo →</a>
+      </article>
 
-    <footer>
-        © 2025 - Made by Simran Khurana
-    </footer>
+      <article class="card">
+        <h3>SQL Analytics — Orders & RFM</h3>
+        <p>Built RFM segmentation queries and KPI views on a mock ecommerce dataset.</p>
+        <div class="tags">
+          <span class="tag">SQL</span><span class="tag">Window Functions</span><span class="tag">RFM</span>
+        </div>
+        <a class="link" href="#" target="_blank" rel="noopener">Queries / gist →</a>
+      </article>
+    </div>
+  </section>
 
+  <!-- SKILLS -->
+  <section id="skills" class="container">
+    <div class="panel">
+      <h2>Skills</h2>
+      <div class="chips">
+        <span class="chip">MS Excel (Pivot, Power Query)</span>
+        <span class="chip">Python (pandas, numpy)</span>
+        <span class="chip">SQL (joins, CTEs, windows)</span>
+        <span class="chip">Power BI (DAX, data model)</span>
+        <span class="chip">Data Cleaning & EDA</span>
+        <span class="chip">Visualization & Storytelling</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE / EDUCATION -->
+  <section id="experience" class="container">
+    <div class="panel">
+      <h2>Experience & Education</h2>
+      <div class="timeline">
+        <div class="tl">
+          <small>2025</small>
+          <div><b>Business Analytics (MBA)</b> — Coursework in statistics, data mining, visualization, and decision modeling.</div>
+        </div>
+        <div class="tl">
+          <small>2024</small>
+          <div><b>Data Intern (Project)</b> — Automated Excel → Power BI pipeline, reducing manual reporting by 70%.</div>
+        </div>
+        <div class="tl">
+          <small>Earlier</small>
+          <div><b>Academic Projects</b> — Financial modeling, sensitivity analysis, and scenario planning exercises.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="container">
+    <div class="panel">
+      <h2>Contact</h2>
+      <p class="subtitle">Open to internships, freelance dashboarding, and analytics gigs.</p>
+      <div class="chips">
+        <a class="chip" href="mailto:your-email@gmail.com">📧 Email</a>
+        <a class="chip" href="https://www.linkedin.com/" target="_blank" rel="noopener">🔗 LinkedIn</a>
+        <a class="chip" href="https://github.com/simran651" target="_blank" rel="noopener">💻 GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="y"></span> Simran Khurana • Built with HTML + CSS
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('y').textContent = new Date().getFullYear();
+    // Theme toggle
+    const root = document.documentElement;
+    const key = 'theme';
+    const saved = localStorage.getItem(key);
+    if(saved === 'light'){ root.classList.add('light'); }
+    document.getElementById('themeToggle').addEventListener('click', ()=>{
+      root.classList.toggle('light');
+      localStorage.setItem(key, root.classList.contains('light') ? 'light':'dark');
+    });
+  </script>
 </body>
 </html>
